@@ -1,0 +1,13 @@
+import logging
+
+
+def setup_logging(level: int = logging.INFO) -> None:
+    """Basic logging configuration for the application.
+
+    Can be extended later with JSON formatters, request IDs, etc.
+    """
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
+    )
+
