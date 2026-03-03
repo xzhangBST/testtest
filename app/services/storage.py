@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import BinaryIO
 
 try:
@@ -63,4 +64,35 @@ class OCIStorageClient:
     def upload_file(self, object_name: str, file_obj: BinaryIO, content_type: str = "text/csv") -> None:
         data = file_obj.read()
         self.upload_bytes(object_name=object_name, data=data, content_type=content_type)
+
+
+class LocalStorageClient:
+    """Simple local filesystem storage for development/testing.
+
+    Files are written under a base directory (default: ./local_storage).
+    """
+
+    def __init__(self, base_dir: Path | str | None = None) -> None:
+        if base_dir is None:
+            base_dir = Path("local_storage")
+        self._base_dir = Path(base_dir)
+        self._base_dir.mkdir(parents=True, exist_ok=True)
+
+    def _resolve_path(self, object_name: str) -> Path:
+        path = self._base_dir / object_name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def upload_bytes(self, object_name: str, data: bytes) -> None:
+        path = self._resolve_path(object_name)
+        path.write_bytes(data)
+
+    def download_bytes(self, object_name: str) -> bytes:
+        path = self._resolve_path(object_name)
+        return path.read_bytes()
+
+    def upload_file(self, object_name: str, file_obj: BinaryIO) -> None:
+        data = file_obj.read()
+        self.upload_bytes(object_name=object_name, data=data)
+
 
