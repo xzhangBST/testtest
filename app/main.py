@@ -5,7 +5,7 @@ from app.api.routes import router as api_router
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="Healthcare AI Metric Intelligence API",
+        title="BI Semantic Layer API",
         version="0.1.0",
     )
 
